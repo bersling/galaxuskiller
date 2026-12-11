@@ -1,0 +1,204 @@
+{
+  "_comment": "Search URL templates. {q} = query-string encoded, {q_path} = path encoded, {q_slug} = lower-case-hyphenated. 'verified' = date the template was opened in a real browser and showed results. Almost every site blocks plain HTTP clients (curl, WebFetch): open these in a real browser tool.",
+  "sources": [
+    {
+      "id": "toppreise",
+      "name": "Toppreise.ch",
+      "kind": "compare",
+      "region": "CH",
+      "url": "https://www.toppreise.ch/produktsuche?q={q}",
+      "verified": "2026-12-11",
+      "tip": "Best single starting point in Switzerland. Covers most Swiss shops. Open the product page, switch the price list to 'inkl. Versand', note the cheapest 3 shops and the price history."
+    },
+    {
+      "id": "google-shopping",
+      "name": "Google Shopping (CH)",
+      "kind": "compare",
+      "region": "CH",
+      "url": "https://www.google.com/search?q={q}&udm=28&gl=ch&hl=de",
+      "verified": null,
+      "tip": "Catches small shops that Toppreise misses. Prices are often stale: always confirm on the shop page."
+    },
+    {
+      "id": "galaxus",
+      "name": "Galaxus (the benchmark to beat)",
+      "kind": "shop",
+      "region": "CH",
+      "url": "https://www.galaxus.ch/de/search?q={q}",
+      "verified": null,
+      "tip": "Same platform as Digitec. Always record the Galaxus price: the report shows how much every other offer saves against it. Galaxus also sells second-hand and returned items: check the product's offers list."
+    },
+    {
+      "id": "digitec",
+      "name": "Digitec",
+      "kind": "shop",
+      "region": "CH",
+      "url": "https://www.digitec.ch/de/search?q={q}",
+      "verified": "2026-12-11",
+      "tip": "Electronics side of Digitec Galaxus. Price is usually identical to Galaxus."
+    },
+    {
+      "id": "brack",
+      "name": "Brack.ch",
+      "kind": "shop",
+      "region": "CH",
+      "url": "https://www.brack.ch/search?query={q}",
+      "verified": "2026-12-11",
+      "tip": "Large Swiss generalist. Free delivery thresholds change: read the shipping line in the basket."
+    },
+    {
+      "id": "interdiscount",
+      "name": "Interdiscount (incl. former Microspot)",
+      "kind": "shop",
+      "region": "CH",
+      "url": "https://www.interdiscount.ch/de/search?search={q}",
+      "verified": "2026-12-11",
+      "tip": "Coop group. microspot.ch now redirects here. Frequent promo codes and Supercard points."
+    },
+    {
+      "id": "mediamarkt",
+      "name": "MediaMarkt Schweiz",
+      "kind": "shop",
+      "region": "CH",
+      "url": "https://www.mediamarkt.ch/de/search.html?query={q}",
+      "verified": "2026-12-11",
+      "tip": "Store pickup is free; online prices can differ from store prices."
+    },
+    {
+      "id": "amazon-de",
+      "name": "Amazon.de (ships to CH)",
+      "kind": "shop",
+      "region": "DE",
+      "ships_to_ch": true,
+      "url": "https://www.amazon.de/s?k={q}",
+      "verified": null,
+      "tip": "With a Swiss delivery address Amazon removes German VAT and charges Swiss VAT as an 'import fees deposit' at checkout: use route 'prepaid' with the checkout total. Not every item ships to CH."
+    },
+    {
+      "id": "ricardo",
+      "name": "Ricardo.ch",
+      "kind": "used",
+      "region": "CH",
+      "url": "https://www.ricardo.ch/de/s/{q_path}",
+      "verified": "2026-12-11",
+      "tip": "Auctions and 'Sofort kaufen'. Sort by 'Bald endend' to find auctions you can still win. Current bid is not the final price. Check seller ratings, shipping cost and whether pickup is required. Also has new items from shops, often cheaper than retail."
+    },
+    {
+      "id": "tutti",
+      "name": "tutti.ch",
+      "kind": "used",
+      "region": "CH",
+      "url": "https://www.tutti.ch/de/q/suche?query={q}",
+      "verified": "2026-12-11",
+      "tip": "Classifieds, mostly pickup or shipping by arrangement. No seller ratings and no buyer protection: apply the scam checklist."
+    },
+    {
+      "id": "anibis",
+      "name": "anibis.ch",
+      "kind": "used",
+      "region": "CH",
+      "url": "https://www.anibis.ch/de/q/suche?query={q}",
+      "verified": "2026-12-11",
+      "tip": "Same company as tutti but separate listings, strong in Romandie. Same scam checklist."
+    },
+    {
+      "id": "facebook-marketplace",
+      "name": "Facebook Marketplace",
+      "kind": "used",
+      "region": "CH",
+      "url": "https://www.facebook.com/marketplace/search?query={q}",
+      "verified": null,
+      "tip": "Needs the user's own logged-in browser. Local pickup. Highest scam risk."
+    },
+    {
+      "id": "ebay-ch",
+      "name": "eBay.ch",
+      "kind": "used",
+      "region": "CH",
+      "url": "https://www.ebay.ch/sch/i.html?_nkw={q}",
+      "verified": null,
+      "tip": "International sellers: check item location. Many listings ship from DE/UK/US and then need import VAT and clearance fees."
+    },
+    {
+      "id": "revendo",
+      "name": "Revendo (refurbished, CH)",
+      "kind": "refurb",
+      "region": "CH",
+      "url": "https://www.google.com/search?q=site%3Arevendo.ch+{q}",
+      "verified": null,
+      "tip": "Swiss refurbished Apple and electronics with warranty."
+    },
+    {
+      "id": "idealo",
+      "name": "idealo.de",
+      "kind": "compare",
+      "region": "DE",
+      "url": "https://www.idealo.de/preisvergleich/MainSearchProductCategory.html?q={q}",
+      "verified": "2026-12-11",
+      "tip": "German prices include 19% VAT. Most listed shops do NOT ship to Switzerland: check each shop's delivery countries, or use route 'border' for a German address."
+    },
+    {
+      "id": "geizhals",
+      "name": "Geizhals.de",
+      "kind": "compare",
+      "region": "DE",
+      "url": "https://geizhals.de/?fs={q}",
+      "verified": "2026-12-11",
+      "tip": "Strong for electronics and PC parts. Also geizhals.at and geizhals.eu. Same delivery caveat as idealo."
+    },
+    {
+      "id": "ebay-de",
+      "name": "eBay.de",
+      "kind": "used",
+      "region": "DE",
+      "url": "https://www.ebay.de/sch/i.html?_nkw={q}",
+      "verified": null,
+      "tip": "Many sellers ship to CH via eBay's international shipping. Otherwise use a German address (route 'border')."
+    },
+    {
+      "id": "kleinanzeigen",
+      "name": "Kleinanzeigen.de",
+      "kind": "used",
+      "region": "DE",
+      "url": "https://www.kleinanzeigen.de/s-{q_slug}/k0",
+      "verified": null,
+      "tip": "German classifieds. Only realistic near the border (pickup) or with a German parcel address."
+    },
+    {
+      "id": "mydealz",
+      "name": "mydealz.de",
+      "kind": "deals",
+      "region": "DE",
+      "url": "https://www.mydealz.de/search?q={q}",
+      "verified": null,
+      "tip": "Deal community: shows the lowest prices people have actually paid, and current coupon codes."
+    },
+    {
+      "id": "deals-ch",
+      "name": "Swiss deal communities",
+      "kind": "deals",
+      "region": "CH",
+      "url": "https://www.google.com/search?q={q}+deal+site%3Apreispirat.ch+OR+site%3Adeinedeals.ch",
+      "verified": null,
+      "tip": "Past deals show what a good price is, and reveal coupon codes and cashback."
+    },
+    {
+      "id": "reviews",
+      "name": "Tests and reviews",
+      "kind": "reviews",
+      "region": "CH",
+      "url": "https://www.google.com/search?q={q}+test+site%3Aktipp.ch+OR+site%3Asaldo.ch+OR+site%3Atest.de+OR+site%3Artings.com",
+      "verified": null,
+      "tip": "For category searches: K-Tipp/Saldo (CH), Stiftung Warentest (DE), RTINGS (electronics). Use them to shortlist models before hunting prices."
+    },
+    {
+      "id": "reddit",
+      "name": "Reddit",
+      "kind": "reviews",
+      "region": "CH",
+      "url": "https://www.reddit.com/search/?q={q}",
+      "verified": null,
+      "tip": "Real-world failure modes. r/askswitzerland for Swiss-specific shopping advice."
+    }
+  ]
+}

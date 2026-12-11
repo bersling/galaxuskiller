@@ -1,0 +1,10 @@
+{
+  "name": "galaxuskiller",
+  "version": "0.1.0",
+  "description": "Agent skill that deep-researches the cheapest landed price in Switzerland: Swiss shops, Ricardo/tutti auctions, Germany, with import VAT and clearance fees computed.",
+  "author": { "name": "bersling", "url": "https://github.com/bersling" },
+  "homepage": "https://github.com/bersling/galaxuskiller",
+  "repository": "https://github.com/bersling/galaxuskiller",
+  "license": "MIT",
+  "keywords": ["switzerland", "shopping", "price-comparison", "ricardo", "tutti", "toppreise", "customs", "skill"]
+}

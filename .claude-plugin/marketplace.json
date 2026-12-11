@@ -1,0 +1,13 @@
+{
+  "name": "galaxuskiller",
+  "owner": { "name": "bersling", "url": "https://github.com/bersling" },
+  "metadata": { "description": "Find the cheapest landed price in Switzerland." },
+  "plugins": [
+    {
+      "name": "galaxuskiller",
+      "source": "./",
+      "description": "Deep price research for Switzerland: new, used, auctions, Germany, with true landed cost in CHF.",
+      "category": "productivity"
+    }
+  ]
+}

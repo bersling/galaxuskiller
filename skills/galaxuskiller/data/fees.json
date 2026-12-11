@@ -1,0 +1,72 @@
+{
+  "_comment": "Swiss import rules and carrier fees used by gk.py. Fees change: re-check the sources and bump 'verified' when you update a value. PRs welcome.",
+  "verified": "2026-12-11",
+  "ch_vat": {
+    "standard_pct": 8.1,
+    "reduced_pct": 2.6,
+    "reduced_applies_to": "books, newspapers, food, non-alcoholic drinks, medicines, plants, animal feed (not electronics, toys, clothes)",
+    "small_amount_chf": 5.0,
+    "small_amount_note": "Import tax of CHF 5 or less is not collected. At 8.1% that is a value (goods + shipping) up to about CHF 62; at 2.6% up to about CHF 192. Swiss Post then charges no clearance fee either.",
+    "source": "https://www.bazg.admin.ch/de/interneteinkauf-postsendungen-einfuhr"
+  },
+  "ch_duty": {
+    "note": "Switzerland abolished customs duties on industrial goods on 1 January 2024. Electronics, toys, clothes, furniture etc. pay only import VAT. Food and agricultural products can still carry duty: pass --duty.",
+    "source": "https://www.bazg.admin.ch/"
+  },
+  "traveller": {
+    "allowance_chf": 150,
+    "note": "Per person per day, for everything you bring in together. Above it, Swiss VAT is due on the FULL value (declare via the QuickZoll app or at the border). Lowered from CHF 300 on 1 January 2025.",
+    "source": "https://www.bazg.admin.ch/de/wertfreigrenze-mehrwertsteuer-einreise-150-franken"
+  },
+  "de": {
+    "vat_pct": 19.0,
+    "export_refund_min_eur": 50.01,
+    "export_refund_note": "German VAT is refunded against a stamped/digital export certificate (Ausfuhrschein / Ausfuhrkassenzettel). Minimum purchase EUR 50.01 per receipt; Germany announced it would drop this minimum during 2026, so check the current rule. Some shops keep a handling fee.",
+    "source": "https://www.zoll.de/"
+  },
+  "carriers": {
+    "post": {
+      "label": "Swiss Post clearance (also DHL Paket / Deutsche Post parcels, which Swiss Post delivers)",
+      "base_eu_chf": 13.0,
+      "base_other_chf": 16.0,
+      "pct_of_goods": 3.0,
+      "estimate": false,
+      "source": "https://www.post.ch/de/empfangen/importverzollung",
+      "verified": "2026-12-11"
+    },
+    "dhl-express": {
+      "label": "DHL Express clearance",
+      "flat_chf": 19.0,
+      "estimate": false,
+      "note": "Fee for private recipients without a DHL import account.",
+      "source": "https://mydhl.express.dhl/ch/de/ship/customs-services.html",
+      "verified": "2026-12-11"
+    },
+    "ups": {
+      "label": "UPS clearance (estimate)",
+      "flat_chf": 25.0,
+      "estimate": true,
+      "note": "Courier fees for private recipients vary (often CHF 20-40). Check the carrier's current Swiss import tariff.",
+      "source": "https://www.ups.com/ch/de/support/shipping-support/shipping-costs-rates"
+    },
+    "fedex": {
+      "label": "FedEx/TNT clearance (estimate)",
+      "flat_chf": 25.0,
+      "estimate": true,
+      "note": "Courier fees for private recipients vary (often CHF 20-40). Check the carrier's current Swiss import tariff.",
+      "source": "https://www.fedex.com/de-ch/shipping/surcharge-updates.html"
+    },
+    "dpd": {
+      "label": "DPD clearance (estimate)",
+      "flat_chf": 20.0,
+      "estimate": true,
+      "note": "Check DPD Switzerland's current import tariff."
+    },
+    "gls": {
+      "label": "GLS clearance (estimate)",
+      "flat_chf": 20.0,
+      "estimate": true,
+      "note": "Check GLS Switzerland's current import tariff."
+    }
+  }
+}
