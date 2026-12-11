@@ -81,7 +81,7 @@
       "region": "CH",
       "url": "https://www.ricardo.ch/de/s/{q_path}",
       "verified": "2026-12-11",
-      "tip": "Auctions and 'Sofort kaufen'. Sort by 'Bald endend' to find auctions you can still win. Current bid is not the final price. Check seller ratings, shipping cost and whether pickup is required. Also has new items from shops, often cheaper than retail."
+      "tip": "Auctions and 'Sofort kaufen'. Read the 'Ergebnisse mit Standardsuche' line first: with 0 exact hits Ricardo silently shows looser matches, so confirm the model on each item page. The current bid is not the final price. Check 'Lieferung' (pickup-only listings are common), payment method and seller rating. Logged in, 'Suche speichern' sets an email alert (ask first)."
     },
     {
       "id": "tutti",

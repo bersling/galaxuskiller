@@ -34,10 +34,12 @@ useful for category shortlists.
 use that total with route `prepaid`. "Not deliverable to CH" is common for big items and
 batteries.
 
-**Ricardo.** Two kinds of listings: auctions (the current bid is NOT the price; sort by "Bald
+**Ricardo.** First read the line at the top of the results: "0 Ergebnisse mit Standardsuche"
+means there is no exact match, and everything below is a looser search Ricardo ran on its own.
+Two kinds of listings: auctions (the current bid is NOT the price; sort by "Bald
 endend") and "Sofort kaufen" (fixed price, often professional sellers with new items and
 warranty). Read the seller's ratings, the shipping options and costs, and whether pickup
-is mandatory. Look for the same item in ended or fixed-price listings to estimate where an
+is mandatory ("Abholung durch Käufer in <PLZ>"). More in `logged-in-browser.md`. Look for the same item in ended or fixed-price listings to estimate where an
 auction will end.
 
 **tutti / anibis.** Classifieds, no ratings, no buyer protection. Prices are negotiable:

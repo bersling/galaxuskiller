@@ -33,6 +33,7 @@ Work out the request. Don't interrogate the user: state your assumptions and go.
 | Used / auctions | on | Ricardo, tutti, anibis, eBay, refurbished. Turn off if the user wants new only (gifts, hygiene items, warranty-critical). |
 | Pickup | unknown | For classifieds, ask for or assume a region (e.g. "Zürich, 30 km"). |
 | Payment | card without FX fee | If they pay foreign currency by a Swiss credit card, pass `--card-fee 1.75`. |
+| Logged-in browser | on if available | If you drive the user's own browser (Claude in Chrome), use the add-on below. |
 
 Ask a question only when the answer changes the search, such as the budget and must-have
 features in category mode. One short round of questions at most.
@@ -70,6 +71,8 @@ each one the offer schema below.
 - **Track B: used and auctions in CH.** Ricardo (sort by ending soon; "Sofort kaufen";
   also new items from shops), tutti, anibis, eBay.ch, refurbished (Revendo, Galaxus
   second-hand). Record the condition, pickup vs shipping, seller rating, and the auction end time.
+  On Ricardo, "0 Ergebnisse mit Standardsuche" means no exact match: everything below it is
+  a looser search, so confirm the model on each item page.
 - **Track C: Germany (only when on).** idealo / Geizhals for the best DE price, then check
   that shop's delivery to CH. If it ships to CH: route `post` (or the courier) with the
   CH-checkout price. If it doesn't: route `border`. Add eBay.de / Kleinanzeigen when used
@@ -128,6 +131,16 @@ Save `galaxuskiller-<slug>.md` in the working directory, using `references/repor
 Then reply with the shortest useful summary: the top pick, its landed price, the saving vs Galaxus,
 and the link. Then one line per runner-up with why it might still be the better choice
 (new vs used, returns, delivery time).
+
+## Add-on: the user's own logged-in browser
+
+If you drive the user's own browser, with their sessions (for example Claude with the Claude
+in Chrome extension), read `references/logged-in-browser.md`. It covers:
+
+- reading Ricardo reliably: pacing to avoid the bot check, the silent wider search, pickup-only listings
+- account actions when the user is logged in to Ricardo: favourites, saved-search email alerts,
+  questions to sellers, and a recommended maximum bid. Each one only after the user says yes
+  to that specific action.
 
 ## Ground rules
 

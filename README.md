@@ -49,15 +49,19 @@ flowchart LR
 
 | # | Landed CHF | Offer | Shop | Condition | Route | vs Galaxus | Notes |
 |---|---|---|---|---|---|---|---|
-| 1 | **85.00** | Philips Avent Video-Babyphone | Ricardo (private) | used | ch | -38.00 | Sofort-kaufen price. UNVERIFIED: the item page showed a captcha, so model and shipping are not confirmed |
-| 2 | **97.75** | Philips Avent SCD891/26 | cheapest on idealo.de | new | border | -25.25 | EUR 119.99 minus German VAT, under the CHF 150 allowance. German shipping and the trip to the border not included |
-| 3 | **101.49** | Philips Avent SCD891/26 | Amazon.de (via Toppreise) | new | prepaid | -21.51 | Swiss VAT paid at checkout, nothing due at the door |
-| 4 | **123.00** | Philips Avent SCD891/26 | Galaxus | new | ch | benchmark | |
-| 5 | **171.10** | Philips Avent SCD891/26 | Foletti Computer | new | ch | +48.10 | |
+| 1 | **97.75** | Philips Avent SCD891/26 | cheapest on idealo.de | new | border | -25.25 | EUR 119.99 minus German VAT, under the CHF 150 allowance. German shipping and the trip to the border not included |
+| 2 | **101.49** | Philips Avent SCD891/26 | Amazon.de (via Toppreise) | new | prepaid | -21.51 | Swiss VAT paid at checkout, nothing due at the door |
+| 3 | **123.00** | Philips Avent SCD891/26 | Galaxus | new | ch | benchmark | |
+| 4 | **171.10** | Philips Avent SCD891/26 | Foletti Computer | new | ch | +48.10 | |
 
 Verdict: unless you're at the border anyway, Amazon.de at CHF 101.49 delivered is the best
-verified new offer, 17% under Galaxus. The Ricardo listing is worth a look in your own
-browser. The offers file is in [`examples/`](skills/galaxuskiller/examples/offers.babyphone.json).
+new offer, 17% under Galaxus.
+
+What didn't make the table: a "Philips Avent Video-Babyphone" on Ricardo for CHF 85, which
+looked like the winner. On checking, Ricardo had **0 exact results** for SCD891 and had quietly
+widened the search to "philips avent". The listing names no model, and it's pickup only in
+Basel. Not a match, so it's out. The offers file is in
+[`examples/`](skills/galaxuskiller/examples/offers.babyphone.json).
 
 ## Install
 
@@ -100,6 +104,24 @@ Ricardo and friends.
 
 The agent never buys, bids, logs in or messages sellers on its own. It finds the deal and
 you decide.
+
+## Add-on: your own logged-in Chrome
+
+If the agent is Claude with the [Claude in Chrome](https://claude.com/chrome) extension, it
+works in your real Chrome with your sessions. Log in to ricardo.ch there and the skill can
+also:
+
+- read Ricardo item pages reliably: it paces itself and checks delivery, payment method,
+  seller rating and the actual model
+- add the finalists to your Ricardo **favourites**, so Ricardo reminds you before auctions end
+- **save the search** as an email alert when nothing good is listed today
+- draft a **question to the seller** (model number, defects, shipping instead of pickup)
+- tell you a sensible **maximum bid**, which you place yourself
+
+Each of these account actions needs your yes in chat first, one action at a time. Details are in
+[`logged-in-browser.md`](skills/galaxuskiller/references/logged-in-browser.md). You log in
+yourself: the agent never types passwords. The same rules cover tutti/anibis (messaging) and
+Amazon.de (Swiss delivery postcode for the real CH price).
 
 ## The calculator on its own
 
@@ -156,8 +178,9 @@ border), are in [`swiss-import.md`](skills/galaxuskiller/references/swiss-import
 - Prices come from pages the agent actually opened, with the date. Toppreise and Google
   Shopping data can lag the shop by hours: the skill tells the agent to confirm the
   finalists on the shop page.
-- Some pages (like Ricardo item pages) sometimes show a captcha. The agent doesn't solve or
-  bypass captchas. It skips the page, or asks you to open it.
+- Ricardo shows a bot check if many pages are opened in quick succession. The agent paces
+  itself, and if a check appears it asks you to click through it in the tab. It never solves
+  or bypasses captchas itself.
 - Courier clearance fees for UPS, FedEx, DPD and GLS are estimates until someone adds the
   real tariffs.
 - Not legal or tax advice. If the numbers matter, check them with the carrier or the BAZG.

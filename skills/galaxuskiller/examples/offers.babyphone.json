@@ -3,7 +3,10 @@
     "title": "Philips Avent SCD891/26",
     "shop": "Amazon.de (via Toppreise)",
     "url": "https://www.toppreise.ch/preisvergleich/Video-Babyphone/PHILIPS-Avent-SCD891-26-p752217",
-    "price": 101.49, "currency": "CHF", "shipping": 0, "route": "prepaid",
+    "price": 101.49,
+    "currency": "CHF",
+    "shipping": 0,
+    "route": "prepaid",
     "condition": "new",
     "returns": "Amazon policy (not checked)",
     "notes": "Toppreise lists it incl. Swiss VAT and customs"
@@ -12,29 +15,31 @@
     "title": "Philips Avent SCD891/26",
     "shop": "Galaxus",
     "url": "https://www.toppreise.ch/preisvergleich/Video-Babyphone/PHILIPS-Avent-SCD891-26-p752217",
-    "price": 123.00, "currency": "CHF", "shipping": 0, "route": "ch",
+    "price": 123.0,
+    "currency": "CHF",
+    "shipping": 0,
+    "route": "ch",
     "condition": "new"
   },
   {
     "title": "Philips Avent SCD891/26",
     "shop": "Foletti Computer",
     "url": "https://www.toppreise.ch/preisvergleich/Video-Babyphone/PHILIPS-Avent-SCD891-26-p752217",
-    "price": 171.10, "currency": "CHF", "shipping": 0, "route": "ch",
+    "price": 171.1,
+    "currency": "CHF",
+    "shipping": 0,
+    "route": "ch",
     "condition": "new"
-  },
-  {
-    "title": "Philips Avent Video-Babyphone",
-    "shop": "Ricardo (private)",
-    "url": "https://www.ricardo.ch/de/a/philips-avent-video-babyphone-1338102088/",
-    "price": 85.00, "currency": "CHF", "shipping": 0, "route": "ch",
-    "condition": "used",
-    "notes": "Sofort-kaufen price (bid 75, ends 17 Dec). UNVERIFIED: item page showed a captcha, model and shipping not confirmed"
   },
   {
     "title": "Philips Avent SCD891/26",
     "shop": "cheapest on idealo.de",
     "url": "https://www.idealo.de/preisvergleich/MainSearchProductCategory.html?q=philips+avent+scd891",
-    "price": 119.99, "currency": "EUR", "shipping": 0, "route": "border", "station_fee": 4,
+    "price": 119.99,
+    "currency": "EUR",
+    "shipping": 0,
+    "route": "border",
+    "station_fee": 4,
     "condition": "new",
     "notes": "German shipping and travel to the border not included"
   }
