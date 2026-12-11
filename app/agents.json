@@ -1,0 +1,31 @@
+{
+  "_comment": "Headless agent CLIs the app can run. {prompt} = the prompt as an argument; without it the prompt goes to stdin. {skill_dir} = the skill folder. 'unsafe' agents run with every permission auto-approved: the app shows a warning.",
+  "claude": {
+    "label": "Claude Code",
+    "bin": "claude",
+    "args": ["-p", "--output-format", "stream-json", "--verbose", "--permission-mode", "auto", "--add-dir", "{skill_dir}"],
+    "chrome_args": ["--chrome"],
+    "env": { "CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS": "3600000" },
+    "note": "Auto permission mode: Claude Code's classifier blocks risky actions. Can use your Chrome (Claude in Chrome)."
+  },
+  "codex": {
+    "label": "Codex",
+    "bin": "codex",
+    "args": ["exec", "--json", "--skip-git-repo-check", "--sandbox", "workspace-write", "-c", "sandbox_workspace_write.network_access=true", "-"],
+    "note": "Sandboxed to the run folder, network allowed. No browser: many shops will block it."
+  },
+  "gemini": {
+    "label": "Gemini (agy)",
+    "bin": "agy",
+    "args": ["--output-format", "stream-json", "--add-dir", "{skill_dir}", "--dangerously-skip-permissions", "-p", "{prompt}"],
+    "unsafe": true,
+    "note": "agy has no gated headless mode: every tool call is auto-approved."
+  },
+  "opencode": {
+    "label": "opencode",
+    "bin": "opencode",
+    "args": ["run", "--format", "json", "--auto", "{prompt}"],
+    "unsafe": true,
+    "note": "--auto approves every permission request."
+  }
+}

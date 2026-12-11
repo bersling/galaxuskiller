@@ -9,7 +9,7 @@ Toppreise, Digitec/Galaxus, Brack, Ricardo, tutti, idealo and Geizhals all answe
 HTTP clients with a 403 or a bot check ("Kurze Prüfung", "Ricardo Captcha"). They work
 in a normal browser. So:
 
-1. **Browser tool available** (Claude in Chrome, Playwright MCP, built-in browser): open the
+1. **Browser tool available** (a browser extension, a Playwright MCP server, a built-in browser): open the
    search URL, read the page text, open product pages for the finalists. Use small, targeted
    page reads (page text, or a short script returning title + prices) rather than screenshots.
 2. **No browser:** use web search with `site:toppreise.ch <model>`, `site:ricardo.ch <model>`

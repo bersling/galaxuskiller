@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>galaxuskiller</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#16161a;--muted:#6b6b76;--line:#e4e2dc;--accent:#d7263d;--good:#137a4b;--good-bg:#e6f4ec;--warn:#8a5a00;--warn-bg:#fff4d6;--chip:#efede8}
+@media (prefers-color-scheme:dark){:root{--bg:#121215;--card:#1b1b20;--ink:#ececf1;--muted:#9a9aa6;--line:#2c2c34;--accent:#ff4d63;--good:#4cd18f;--good-bg:#173226;--warn:#f3c460;--warn-bg:#332a12;--chip:#26262d}}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:grid;grid-template-columns:360px 1fr;height:100vh}
+@media (max-width:900px){body{grid-template-columns:1fr;height:auto}}
+aside{border-right:1px solid var(--line);overflow-y:auto;padding:20px 18px;background:var(--card)}
+main{overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;min-height:0}
+.brand{font-weight:800;letter-spacing:-.02em;font-size:15px;text-transform:uppercase;color:var(--accent)}
+.tag{color:var(--muted);font-size:12px;margin:2px 0 16px}
+label{display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:12px 0 4px}
+textarea,input[type=text],select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+textarea{resize:vertical}
+.toggles{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.toggle{display:inline-flex;align-items:center;gap:6px;background:var(--chip);border-radius:99px;padding:3px 10px;font-size:13px;cursor:pointer;user-select:none;text-transform:none;letter-spacing:0;font-weight:500;color:var(--ink);margin:0}
+.toggle input{accent-color:var(--accent);margin:0}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:9px 14px;cursor:pointer;background:var(--accent);color:#fff}
+button.ghost{background:var(--chip);color:var(--ink)}
+button:disabled{opacity:.5;cursor:default}
+.go{width:100%;margin-top:14px;padding:11px}
+.hint{font-size:12px;color:var(--muted);margin-top:4px}
+.warn{font-size:12px;color:var(--warn);background:var(--warn-bg);border-radius:8px;padding:6px 8px;margin-top:6px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:26px 0 8px}
+.run{display:block;padding:8px 10px;border-radius:10px;text-decoration:none;color:inherit;margin:0 -10px}
+.run:hover,.run.sel{background:var(--chip)}
+.run .t{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.run .m{font-size:12px;color:var(--muted)}
+.pill{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:0 6px;margin-right:4px}
+.p-running{background:var(--warn-bg);color:var(--warn)}.p-done{background:var(--good-bg);color:var(--good)}
+.p-failed,.p-cancelled{background:var(--chip);color:var(--muted)}
+.empty{color:var(--muted);margin:auto;text-align:center;max-width:420px}
+.empty b{color:var(--ink)}
+.head{display:flex;align-items:flex-start;gap:12px;justify-content:space-between}
+.head h1{font-size:22px;margin:0;letter-spacing:-.01em}
+.head .m{color:var(--muted);font-size:13px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media (max-width:1200px){.cols{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;max-height:46vh;overflow-y:auto}
+.box h3{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.line{padding:2px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.line:last-child{border-bottom:0}
+.e-tool{color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+.e-agent{white-space:pre-wrap}
+.e-done{color:var(--good);font-weight:700}
+iframe{flex:1;width:100%;min-height:70vh;border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:14px}
+.actions{display:flex;gap:8px;flex-shrink:0}
+.actions a{display:inline-block;text-decoration:none;font-weight:700;border-radius:10px;padding:9px 14px;background:var(--chip);color:var(--ink)}
+.spin{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--warn);animation:p 1s infinite alternate;margin-right:6px}
+@keyframes p{from{opacity:.25}to{opacity:1}}
+.err{color:var(--accent);font-size:13px;margin-top:8px}
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand">galaxuskiller</div>
+  <div class="tag">Cheapest landed price in Switzerland, researched by your agent.</div>
+
+  <form id="f">
+    <label for="q">What do you want to buy?</label>
+    <textarea id="q" rows="3" placeholder="A product link, a model (Bosch GBH 18V-22) or a need (a babyphone with video, max CHF 150)"></textarea>
+
+    <label for="x">Accessories / extras</label>
+    <textarea id="x" rows="2" placeholder="e.g. battery, SDS bits, dust extraction, suggest more"></textarea>
+
+    <label>Where to look</label>
+    <div class="toggles">
+      <span class="toggle"><input type="checkbox" id="new" checked> New</span>
+      <span class="toggle"><input type="checkbox" id="used" checked> Used &amp; auctions</span>
+      <span class="toggle"><input type="checkbox" id="de"> Germany</span>
+    </div>
+
+    <label for="region">Pickup region (for classifieds)</label>
+    <input type="text" id="region" placeholder="e.g. Zürich, 30 km">
+
+    <label for="agent">Agent</label>
+    <select id="agent"></select>
+    <div class="hint" id="agentNote"></div>
+    <div class="toggles" id="chromeRow" hidden>
+      <span class="toggle"><input type="checkbox" id="chrome" checked> Use my Chrome (Ricardo add-on)</span>
+    </div>
+    <div class="warn" id="unsafe" hidden>This agent runs with every permission auto-approved. Use it only if you trust it with your machine.</div>
+
+    <button class="go" id="go" type="submit">Find the best price</button>
+    <div class="err" id="err"></div>
+  </form>
+
+  <h2>Searches</h2>
+  <div id="runs"></div>
+</aside>
+
+<main id="main"><div class="empty"><b>Nothing selected.</b><br>Describe what you want to buy and pick an agent. The agent researches Swiss shops, Ricardo/tutti and (optionally) Germany, then the report shows up here.</div></main>
+
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let agents = [], sel = null, entries = [], seq = 0, timer = null;
+const cache = {};
+function setHtml(key, el, html){ if (cache[key] !== html){ cache[key] = html; el.innerHTML = html; } }
+
+async function api(path, body){
+  const opt = body ? {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)} : {};
+  let r;
+  try { r = await fetch(path, opt); } catch(e){ throw new Error('The app server is not answering. Start it with: python3 app/server.py'); }
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+}
+
+const saved = JSON.parse(localStorage.getItem('gk-form') || '{}');
+for (const [k, v] of Object.entries(saved)) { const el = $(k); if (!el) continue; if (el.type === 'checkbox') el.checked = v; else el.value = v; }
+function saveForm(){
+  const o = {}; for (const k of ['q','x','new','used','de','region','agent','chrome']) { const el = $(k); o[k] = el.type === 'checkbox' ? el.checked : el.value; }
+  localStorage.setItem('gk-form', JSON.stringify(o));
+}
+$('f').addEventListener('input', saveForm);
+
+function agentUi(){
+  const a = agents.find(a => a.id === $('agent').value);
+  if (!a) return;
+  $('agentNote').textContent = a.note + (a.installed ? '' : ' (not installed)');
+  $('chromeRow').hidden = !a.chrome;
+  $('unsafe').hidden = !a.unsafe;
+  $('go').disabled = !a.installed;
+}
+$('agent').addEventListener('change', () => { agentUi(); saveForm(); });
+
+async function loadAgents(){
+  agents = await api('/api/agents');
+  $('agent').innerHTML = agents.map(a => `<option value="${esc(a.id)}">${esc(a.label)}${a.installed ? '' : ' (not installed)'}</option>`).join('');
+  if (saved.agent && agents.some(a => a.id === saved.agent)) $('agent').value = saved.agent;
+  agentUi();
+}
+
+$('f').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  $('err').textContent = '';
+  $('go').disabled = true;
+  try {
+    const s = await api('/api/runs', {query: $('q').value, extras: $('x').value, new: $('new').checked, used: $('used').checked,
+      germany: $('de').checked, region: $('region').value, agent: $('agent').value, chrome: $('chrome').checked});
+    location.hash = 'run=' + s.id;
+    await loadRuns();
+  } catch(e){ $('err').textContent = e.message; }
+  finally { agentUi(); }
+});
+
+function ago(iso){
+  if (!iso) return '';
+  const s = (Date.now() - new Date(iso).getTime()) / 1000;
+  if (s < 90) return 'just now'; if (s < 5400) return Math.round(s/60) + ' min ago';
+  if (s < 129600) return Math.round(s/3600) + ' h ago'; return new Date(iso).toLocaleDateString();
+}
+function dur(a, b){ const m = ((b ? new Date(b) : new Date()) - new Date(a)) / 60000; return m < 1 ? '<1 min' : Math.round(m) + ' min'; }
+
+async function loadRuns(){
+  try {
+    const runs = await api('/api/runs');
+    setHtml('runs', $('runs'), runs.length ? runs.map(r => `<a class="run${r.id === sel ? ' sel' : ''}" href="#run=${esc(r.id)}">
+      <div class="t">${esc(r.title)}</div>
+      <div class="m"><span class="pill p-${esc(r.status)}">${esc(r.status)}</span>${esc(r.agent)}${r.chrome ? ' + Chrome' : ''} · ${esc(ago(r.started))}</div></a>`).join('')
+      : '<div class="hint">No searches yet.</div>');
+  } catch(e){ $('err').textContent = e.message; }
+}
+
+function entryHtml(e){ return `<div class="line e-${esc(e.k)}">${esc(e.t)}</div>`; }
+
+async function poll(){
+  clearTimeout(timer);
+  if (!sel) return;
+  const my = ++seq, id = sel;
+  let d;
+  try { d = await api(`/api/runs/${id}?since=${entries.length}`); }
+  catch(e){ setHtml('main', $('main'), `<div class="empty">${esc(e.message)}</div>`); timer = setTimeout(poll, 5000); return; }
+  if (my !== seq || id !== sel) return;
+  if (d.n < entries.length) entries = [];
+  entries = entries.concat(d.entries);
+  render(d);
+  if (d.state.status === 'running') timer = setTimeout(poll, 2000);
+}
+
+function render(d){
+  const s = d.state, running = s.status === 'running';
+  let html = `<div class="head"><div><h1>${esc(s.title)}</h1>
+    <div class="m">${running ? '<span class="spin"></span>' : ''}<span class="pill p-${esc(s.status)}">${esc(s.status)}</span>
+    ${esc(s.agent)}${s.chrome ? ' + your Chrome' : ''} · started ${esc(ago(s.started))} · ${esc(dur(s.started, s.ended))}</div>
+    ${s.note ? `<div class="err">${esc(s.note)}</div>` : ''}</div>
+    <div class="actions">${d.report ? `<a href="/runs/${esc(s.id)}/report.html" target="_blank" rel="noopener">Open report ↗</a>` : ''}
+    ${running ? `<button class="ghost" id="cancel">Stop</button>` : ''}</div></div>`;
+  const prog = d.progress.length ? d.progress.slice().reverse().map(p => `<div class="line">${esc(p)}</div>`).join('') : '<div class="hint">The agent hasn\'t logged a step yet.</div>';
+  const log = entries.length ? entries.slice(-150).reverse().map(entryHtml).join('') : '<div class="hint">No agent output yet.</div>';
+  html += `<div class="cols"><div class="box"><h3>Progress</h3>${prog}</div><div class="box"><h3>Agent</h3>${log}</div></div>`;
+  setHtml('main-text', $('main'), html + (d.report ? `<iframe id="rep" src="/runs/${esc(s.id)}/report.html?v=${esc(s.ended || '')}"></iframe>` : ''));
+  const c = $('cancel');
+  if (c) c.onclick = async () => { c.disabled = true; try { await api(`/api/runs/${s.id}/cancel`, {}); } catch(e){ $('err').textContent = e.message; } loadRuns(); poll(); };
+}
+
+function route(){
+  const m = location.hash.match(/run=([\w-]+)/);
+  const id = m ? m[1] : null;
+  if (id !== sel){ sel = id; entries = []; delete cache['main-text']; }
+  loadRuns();
+  if (sel) poll(); else setHtml('main-text', $('main'), $('main').innerHTML);
+}
+window.addEventListener('hashchange', route);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { loadRuns(); poll(); } });
+setInterval(() => { if (!document.hidden) loadRuns(); }, 15000);
+loadAgents().catch(e => $('err').textContent = e.message);
+route();
+})();
+</script>
+</body>
+</html>

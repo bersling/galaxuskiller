@@ -94,5 +94,43 @@ class Urls(unittest.TestCase):
         self.assertEqual(by_id["kleinanzeigen"], "https://www.kleinanzeigen.de/s-philips-avent-scd891/k0")
 
 
+class Report(unittest.TestCase):
+    FIXTURE = os.path.join(os.path.dirname(__file__), "fixtures", "research.json")
+
+    def setUp(self):
+        import json
+        import report
+        self.report = report
+        with open(self.FIXTURE) as f:
+            self.research = json.load(f)
+        self.rows = gk.evaluate_offers(self.research["offers"], {"EUR": 1.0})
+        self.items = self.research["items"]
+
+    def required(self):
+        return [it for it in self.items if not it.get("optional")]
+
+    def test_basket_prefers_kit_and_skips_unverified_and_auctions(self):
+        b = self.report.best_basket(self.required(), self.rows)
+        self.assertEqual(b["total"], 300.0)
+        self.assertEqual([r["offer"]["title"] for r in b["offers"]], ["Drill kit"])
+
+    def test_benchmark_basket(self):
+        b = self.report.best_basket(self.required(), self.rows, keep=self.report.is_benchmark)
+        self.assertEqual(b["total"], 340.0)
+
+    def test_full_basket_with_optional_import(self):
+        b = self.report.best_basket(self.items, self.rows)
+        # scanner from DE: 100 + 8.10 VAT + 13 + 3 Post fee = 124.10 > Galaxus 120
+        self.assertEqual(b["total"], 420.0)
+
+    def test_render_escapes_and_drops_unsafe_urls(self):
+        page = self.report.render(self.research, self.rows, [], "2026-12-11", "test")
+        self.assertIn("CHF 40.00 (12%) less than Galaxus", page)
+        self.assertNotIn("<b>not bold</b>", page)
+        self.assertNotIn("javascript:", page)
+        self.assertIn("unverified", page)
+        self.assertIn("auction: current bid", page)
+
+
 if __name__ == "__main__":
     unittest.main()

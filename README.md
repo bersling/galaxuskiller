@@ -1,47 +1,76 @@
 # galaxuskiller
 
-**Stop overpaying in Switzerland.** galaxuskiller is an agent skill that deep-researches the
-cheapest way to get a product delivered in Switzerland: Swiss shops, Ricardo and tutti
-auctions, refurbished, Amazon.de, and (if you want) Germany. Then it ranks every offer by what
-you actually pay once the item is at your door, in CHF.
-
-Give your agent an exact product ("Philips Avent SCD891/26") or just a need ("a babyphone
-with video, under 150 francs"). It shortlists models, hunts prices, checks the finalists, and
-writes you a ranked report with the saving against Galaxus.
+**Stop overpaying in Switzerland.** Give galaxuskiller a product link, a model, or just a need
+("a babyphone with video, under 150 francs"), plus the accessories you want. A coding agent
+researches Swiss shops, Ricardo and tutti, refurbished, Amazon.de and (if you want) Germany.
+You get an HTML report with the cheapest way to get everything to your door in CHF,
+including import VAT, clearance fees and kits, against the Galaxus price.
 
 > Born out of a frustrating return at Galaxus. Not affiliated with Digitec Galaxus AG. Galaxus
 > is the benchmark to beat in every report, and sometimes it wins.
 
-## Why a skill and not a scraper
+Three ways to use it:
 
-Every useful Swiss price source (Toppreise, Digitec/Galaxus, Brack, Ricardo, tutti, idealo,
-Geizhals) blocks plain HTTP clients with a bot check. A scraper breaks within a week. An
-agent with a real browser just reads the page like you would. So galaxuskiller gives the
-agent three things:
+| | What | Needs |
+|---|---|---|
+| **The app** | Local web GUI: type what you want, pick an agent, watch it work, read the report | Python 3.9+ and one agent CLI (Claude Code, Codex, agy, opencode) |
+| **The skill** | Ask your coding agent directly; it follows [`SKILL.md`](skills/galaxuskiller/SKILL.md) | Any agent that can read files and run Python |
+| **The calculator** | `gk.py` on its own: landed cost, offer ranking, report rendering | Python 3.9+ |
 
-1. **A research playbook** ([`SKILL.md`](skills/galaxuskiller/SKILL.md)): intake, shortlisting
-   for category searches, three price-hunting tracks, verifying the finalists, a scam checklist,
-   and the report format.
-2. **A source catalog** ([`sources.json`](skills/galaxuskiller/data/sources.json)): search URL
-   templates tested in a real browser, with tips for each site.
-3. **A landed-cost calculator** ([`gk.py`](skills/galaxuskiller/scripts/gk.py), Python standard
-   library only): Swiss import VAT, the CHF 5 small-amount rule, Swiss Post and courier
-   clearance fees, German VAT refunds, the CHF 150 traveller allowance, live ECB exchange
-   rates and card fees. Agents are bad at this math, so they don't do it.
+Nothing to install: the standard library is enough.
+
+## The app
+
+```bash
+git clone https://github.com/bersling/galaxuskiller.git
+cd galaxuskiller
+python3 app/server.py          # starts on http://127.0.0.1:8742 and opens your browser
+```
+
+Fill in what you want to buy and the accessories, choose where to look (new, used and
+auctions, Germany) and an agent, and press **Find the best price**. The app starts the agent
+headless in its own folder under `runs/`, shows its progress live, and displays the report
+when it's done. Every search stays in the sidebar. `python3 app/server.py stop` stops the
+server.
+
+| Agent | How the app runs it | Browser |
+|---|---|---|
+| Claude Code | `claude -p` in auto permission mode (risky actions are blocked by its classifier) | Your own Chrome via Claude in Chrome: the Ricardo add-on |
+| Codex | `codex exec`, sandboxed to the run folder, network on | none, so many shops block it |
+| Gemini (agy) | `agy -p` with every tool call auto-approved (the app warns) | none |
+| opencode | `opencode run --auto`, every permission auto-approved (the app warns) | none |
+
+The agents live in [`app/agents.json`](app/agents.json): add your own or change the flags.
+The server listens on 127.0.0.1 only and rejects requests from other sites.
+
+**The best results come from an agent with a real browser.** Toppreise, Digitec, Brack,
+Ricardo, tutti, idealo and Geizhals all block plain HTTP clients with a bot check. In a
+real browser they just work.
+
+## What the agent does
 
 ```mermaid
 flowchart LR
-    A[Request<br/>exact product or category] --> B{Category?}
-    B -- yes --> C[Shortlist 3-5 models<br/>K-Tipp, Warentest, RTINGS]
-    B -- no --> D
-    C --> D[Price hunt]
-    D --> E[A: new in CH<br/>Toppreise, Galaxus, Brack, Amazon.de]
-    D --> F[B: used and auctions<br/>Ricardo, tutti, anibis, eBay, refurb]
-    D --> G[C: Germany, optional<br/>idealo, Geizhals, border pickup]
-    E & F & G --> H[Verify finalists<br/>variant, shipping, returns, seller]
-    H --> I[gk.py compare<br/>landed CHF, vs Galaxus]
-    I --> J[Report]
+    A[Request<br/>product, link or need<br/>+ accessories] --> B[Items<br/>what's in the box,<br/>compatibility, kits]
+    B --> C[Price hunt]
+    C --> D[A: new in CH<br/>Toppreise, Galaxus,<br/>Brack, Amazon.de]
+    C --> E[B: used and auctions<br/>Ricardo, tutti, anibis,<br/>eBay, refurb]
+    C --> F[C: Germany, optional<br/>idealo, Geizhals,<br/>border pickup]
+    D & E & F --> G[Verify finalists<br/>variant, shipping,<br/>returns, seller]
+    G --> H[research.json] --> I[gk.py report<br/>HTML]
 ```
+
+- **Items, not just a product.** "GBH 18V-22 with battery, bits and dust extraction" becomes
+  a list of items. The agent checks what's in the box (solo or kit), and compatibility (battery
+  platform, SDS-plus). If you ask, it suggests up to 3 extras you'll actually need.
+- **Kits count.** An offer can cover several items. The report picks the cheapest
+  combination of verified offers, so a kit beats batteries bought separately when it should.
+- **Landed price.** Import VAT, the CHF 5 small-amount rule, Swiss Post or courier clearance
+  fees, German VAT refunds, the CHF 150 traveller allowance, exchange rates, card fees. All
+  computed by `gk.py`, never estimated by the model.
+- **Honest data.** Every price comes from a page the agent opened, with the date. Unverified
+  offers and running auctions get a badge and are never picked for the basket.
+- **Hands off your accounts.** The agent never buys, bids, logs in or messages sellers.
 
 ## Example (real run, 11 Dec 2026)
 
@@ -63,65 +92,43 @@ widened the search to "philips avent". The listing names no model, and it's pick
 Basel. Not a match, so it's out. The offers file is in
 [`examples/`](skills/galaxuskiller/examples/offers.babyphone.json).
 
-## Install
+## The skill in your own agent
 
-### Claude Code (plugin)
+**Claude Code (plugin)**
 
 ```
 /plugin marketplace add bersling/galaxuskiller
 /plugin install galaxuskiller@galaxuskiller
 ```
 
-### Claude Code (plain skill)
-
-```bash
-git clone https://github.com/bersling/galaxuskiller.git
-cp -r galaxuskiller/skills/galaxuskiller ~/.claude/skills/
-```
-
-### Other agents
-
-The skill follows the [Agent Skills](https://agentskills.io) format: a `SKILL.md` with
-`references/`, `scripts/` and `data/` next to it. Agents that load skills can use the folder
-as is. With any other agent, tell it to read `skills/galaxuskiller/SKILL.md` and follow it.
-
-**Give the agent a browser.** It works best with a real browser tool (Claude in Chrome, a
-Playwright MCP server, or the desktop app's built-in browser). Without one, it falls back
-to web search snippets and says so in the report.
-
-## Use it
-
-Just ask:
+**Any other agent** (Codex, Gemini/agy, opencode, Cursor, ...): clone the repo and tell it to
+follow [`AGENTS.md`](AGENTS.md), or copy `skills/galaxuskiller` wherever your agent loads
+skills from ([Agent Skills](https://agentskills.io) format). Then just ask:
 
 - *Find me the cheapest Philips Avent SCD891/26, new or used.*
+- *https://www.galaxus.ch/de/s4/product/... plus a battery, SDS bits and dust extraction. What else do I need?*
 - *I need a babyphone with video, budget CHF 150, new only.*
-- *Look for a used Sony WH-1000XM5 near Zürich. Germany is fine too, I'm in Konstanz next week.*
 - *Is this amazon.de offer at EUR 189 really cheaper than Galaxus at CHF 215?*
 
 Defaults: delivery to Switzerland only, new and used both on. Say "Germany on" to include
-German shops and pickup at a parcel station across the border, and "new only" to skip
-Ricardo and friends.
+German shops and pickup across the border, and "new only" to skip Ricardo and friends.
 
-The agent never buys, bids, logs in or messages sellers on its own. It finds the deal and
-you decide.
+## Add-on: your own logged-in Chrome (Claude only)
 
-## Add-on: your own logged-in Chrome
+With Claude Code and the [Claude in Chrome](https://claude.com/chrome) extension, the agent
+works in your real Chrome with your sessions. In the app, tick **Use my Chrome**. Log in to
+ricardo.ch there and, in an interactive session, the skill can also:
 
-If the agent is Claude with the [Claude in Chrome](https://claude.com/chrome) extension, it
-works in your real Chrome with your sessions. Log in to ricardo.ch there and the skill can
-also:
-
-- read Ricardo item pages reliably: it paces itself and checks delivery, payment method,
-  seller rating and the actual model
+- read Ricardo item pages reliably: it paces itself and checks delivery, payment method, seller rating and the actual model
 - add the finalists to your Ricardo **favourites**, so Ricardo reminds you before auctions end
 - **save the search** as an email alert when nothing good is listed today
 - draft a **question to the seller** (model number, defects, shipping instead of pickup)
 - tell you a sensible **maximum bid**, which you place yourself
 
-Each of these account actions needs your yes in chat first, one action at a time. Details are in
+Each account action needs your yes in chat, one at a time, so app runs (which are headless)
+only read and suggest. Details are in
 [`logged-in-browser.md`](skills/galaxuskiller/references/logged-in-browser.md). You log in
-yourself: the agent never types passwords. The same rules cover tutti/anibis (messaging) and
-Amazon.de (Swiss delivery postcode for the real CH price).
+yourself: the agent never types passwords.
 
 ## The calculator on its own
 
@@ -145,7 +152,8 @@ That "EUR 189" offer costs CHF 218.76 at your door. A Swiss shop at CHF 215 wins
 |---|---|
 | `gk.py urls "<query>" [--de] [--no-used] [--no-new] [--reviews] [--tips]` | Search URLs for every source |
 | `gk.py landed PRICE --currency EUR --route post` | Landed cost of one offer, with a line-by-line breakdown |
-| `gk.py compare offers.json [--out table.md]` | Rank many offers (JSON or CSV) by landed CHF, with the delta to Galaxus |
+| `gk.py report research.json --out report.html` | The HTML report: cheapest basket (kits included), every offer ranked, saving against Galaxus |
+| `gk.py compare offers.json [--out table.md]` | Quick markdown table for one list of offers |
 | `gk.py fx EUR` | Today's ECB rate to CHF |
 | `gk.py sources` | The source catalog, with the date each template was last tested |
 
@@ -175,14 +183,13 @@ border), are in [`swiss-import.md`](skills/galaxuskiller/references/swiss-import
 
 ## Limits
 
-- Prices come from pages the agent actually opened, with the date. Toppreise and Google
-  Shopping data can lag the shop by hours: the skill tells the agent to confirm the
-  finalists on the shop page.
+- Prices come from pages the agent actually opened. Toppreise and Google Shopping can lag the
+  shop by hours: the skill tells the agent to confirm the finalists on the shop page.
 - Ricardo shows a bot check if many pages are opened in quick succession. The agent paces
-  itself, and if a check appears it asks you to click through it in the tab. It never solves
-  or bypasses captchas itself.
-- Courier clearance fees for UPS, FedEx, DPD and GLS are estimates until someone adds the
-  real tariffs.
+  itself and never solves or bypasses captchas.
+- Without a browser, agents fall back to web search snippets. The report marks those offers
+  unverified.
+- Courier clearance fees for UPS, FedEx, DPD and GLS are estimates until someone adds the real tariffs.
 - Not legal or tax advice. If the numbers matter, check them with the carrier or the BAZG.
 
 ## Contributing
@@ -191,9 +198,10 @@ PRs welcome, especially:
 
 - new sources or fixed URL templates in `sources.json` (set `verified` to the date you tested it in a browser)
 - updated fees in `fees.json` with a source link
+- presets for more agent CLIs in `app/agents.json`
 - French and Italian shops for Romandie and Ticino
 
-Run the tests with `python3 -m unittest discover -s tests`.
+Run `./preflight.sh` (tests, including an end-to-end app run with a fake agent) before opening a PR.
 
 ## License
 

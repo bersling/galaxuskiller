@@ -7,6 +7,7 @@ Python 3.9+, standard library only. Examples:
   gk.py fx EUR
   gk.py landed 189 --currency EUR --shipping 9.90 --route post
   gk.py compare offers.json --out report-table.md
+  gk.py report research.json --out report.html
 """
 from __future__ import annotations
 
@@ -19,6 +20,7 @@ import sys
 import urllib.parse
 import urllib.request
 
+VERSION = "0.2.0"
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.normpath(os.path.join(HERE, "..", "data"))
 
@@ -408,6 +410,22 @@ def cmd_compare(a) -> None:
     print(text)
 
 
+def cmd_report(a) -> None:
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)  # report.py lives next to this file
+    import report as _report
+
+    with open(a.research, encoding="utf-8") as f:
+        research = json.load(f)
+    rows = evaluate_offers(research.get("offers") or [], parse_fx_overrides(a.fx), a.card_fee)
+    fx_used = sorted({f"{r['result']['currency']} {r['result']['fx']:.4f} ({r['fx_source']})"
+                      for r in rows if r["result"]["currency"] != "CHF"})
+    page = _report.render(research, rows, fx_used, FEES["verified"], VERSION)
+    with open(a.out, "w", encoding="utf-8") as f:
+        f.write(page)
+    print(f"wrote {a.out} ({len(rows)} offers)")
+
+
 def main(argv: list | None = None) -> None:
     p = argparse.ArgumentParser(prog="gk.py", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -457,6 +475,11 @@ def main(argv: list | None = None) -> None:
     c.add_argument("offers", help="offers.json / offers.csv, or - for stdin")
     c.add_argument("--out", help="also write the markdown table to this file")
     c.set_defaults(func=cmd_compare)
+
+    r = sub.add_parser("report", parents=[common], help="render research.json as a self-contained HTML report")
+    r.add_argument("research", help="research.json written by the agent (see references/research-schema.md)")
+    r.add_argument("--out", default="report.html")
+    r.set_defaults(func=cmd_report)
 
     a = p.parse_args(argv)
     a.func(a)

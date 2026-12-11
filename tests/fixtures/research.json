@@ -1,0 +1,25 @@
+{
+  "query": "Test drill + battery (fixture, fake prices)",
+  "searched_at": "2026-12-11 12:00",
+  "settings": {"germany": true, "new": true, "used": true},
+  "items": [
+    {"id": "tool", "name": "Drill (bare tool)"},
+    {"id": "battery", "name": "Battery 4.0 Ah"},
+    {"id": "charger", "name": "Charger"},
+    {"id": "scanner", "name": "Wall scanner", "optional": true, "why": "find cables first"}
+  ],
+  "offers": [
+    {"item": "tool", "title": "Drill solo", "shop": "Galaxus", "url": "https://example.com/g1", "price": 200},
+    {"item": "battery", "title": "Battery", "shop": "Galaxus", "url": "https://example.com/g2", "price": 90},
+    {"item": "charger", "title": "Charger", "shop": "Galaxus", "url": "https://example.com/g3", "price": 50},
+    {"item": "scanner", "title": "Scanner", "shop": "Galaxus", "url": "https://example.com/g4", "price": 120},
+    {"item": "tool", "title": "Drill solo", "shop": "Shop A", "url": "https://example.com/a1", "price": 180},
+    {"covers": ["tool", "battery", "charger"], "title": "Drill kit", "shop": "Shop B", "url": "https://example.com/b1", "price": 300},
+    {"item": "battery", "title": "Battery used", "shop": "Ricardo", "url": "https://example.com/r1", "price": 20, "auction": true, "ends": "14 Dec"},
+    {"item": "battery", "title": "Battery cheap", "shop": "Shop C", "url": "javascript:alert(1)", "price": 30, "verified": false},
+    {"item": "scanner", "title": "Scanner DE", "shop": "Shop D", "url": "https://example.com/d1", "price": 100, "currency": "EUR", "route": "post"}
+  ],
+  "verdict": {"headline": "Buy the kit", "text": "Kit beats parts.\n\n<b>not bold</b>", "picks": ["A", "B"]},
+  "caveats": ["fixture"],
+  "sources_checked": [{"source": "Toppreise", "status": "searched", "note": "x"}]
+}
