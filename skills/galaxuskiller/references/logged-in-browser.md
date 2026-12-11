@@ -8,6 +8,11 @@ Turn this on when **both** are true:
 2. The user wants Ricardo in the search. For the account actions below they need to be
    logged in to ricardo.ch in that browser.
 
+**Logged out is safer for read-only runs.** Reading needs no login. In a test on 11 Dec 2026,
+agent browsing on a logged-in Ricardo session triggered an "ungewöhnliche Aktivität" check
+that asked the user to verify their phone number by SMS. If you see that: don't request the
+code, stop using Ricardo, and tell the user. Only the account actions below need a login.
+
 Check the login: open `https://www.ricardo.ch/de/`. If the header shows "Anmelden", they
 are logged out. Reading still works then (see below). For account actions, ask them to log
 in themselves. Never type a password or a one-time code, and never ask for one in chat.

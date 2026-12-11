@@ -72,25 +72,30 @@ flowchart LR
   offers and running auctions get a badge and are never picked for the basket.
 - **Hands off your accounts.** The agent never buys, bids, logs in or messages sellers.
 
-## Example (real run, 11 Dec 2026)
+## Example: a hammer drill with accessories (real run, 11 Dec 2026)
 
-"Find the cheapest Philips Avent SCD891/26." Output of `gk.py compare` on the offers found:
+Input in the app: a Galaxus link to the Bosch Professional GBH 18V-22, plus "battery (and
+charger if needed), SDS-plus bits, dust extraction, suggest what else". Claude Code with
+Claude in Chrome, 15 minutes, 32 offers from Galaxus, Toppreise, Foletti, getgoods, tutti and
+anibis.
 
-| # | Landed CHF | Offer | Shop | Condition | Route | vs Galaxus | Notes |
-|---|---|---|---|---|---|---|---|
-| 1 | **97.75** | Philips Avent SCD891/26 | cheapest on idealo.de | new | border | -25.25 | EUR 119.99 minus German VAT, under the CHF 150 allowance. German shipping and the trip to the border not included |
-| 2 | **101.49** | Philips Avent SCD891/26 | Amazon.de (via Toppreise) | new | prepaid | -21.51 | Swiss VAT paid at checkout, nothing due at the door |
-| 3 | **123.00** | Philips Avent SCD891/26 | Galaxus | new | ch | benchmark | |
-| 4 | **171.10** | Philips Avent SCD891/26 | Foletti Computer | new | ch | +48.10 | |
+<img src="docs/report-bosch.jpg" alt="galaxuskiller report for the Bosch GBH 18V-22" width="460">
 
-Verdict: unless you're at the border anyway, Amazon.de at CHF 101.49 delivered is the best
-new offer, 17% under Galaxus.
+What the agent found out on its own:
 
-What didn't make the table: a "Philips Avent Video-Babyphone" on Ricardo for CHF 85, which
-looked like the winner. On checking, Ricardo had **0 exact results** for SCD891 and had quietly
-widened the search to "philips avent". The listing names no model, and it's pickup only in
-Basel. Not a match, so it's out. The offers file is in
-[`examples/`](skills/galaxuskiller/examples/offers.babyphone.json).
+- The Galaxus link is the **bare tool**, so it added a battery and the GAL 18V-40 charger
+  as items, and noted that only blue Bosch Professional 18V packs fit.
+- The **cheapest split order is CHF 280.65**, CHF 19 under Galaxus (CHF 299.65). It still
+  recommends Galaxus: one order, delivery tomorrow and 30-day returns, while the cheaper
+  tool and battery ship from an EU warehouse with **no right of return**.
+- **Kits don't pay off** here (the 2-battery kit costs as much as the parts), but the Galaxus
+  starter set gives you a second battery for CHF 16.
+- It **flagged identical "Gratis Versand" ads** on tutti and anibis in five cities as a scam
+  pattern, and suggested a wall scanner, an SDS-plus keyless chuck and ear defenders as extras.
+
+Full report: [`report.html`](skills/galaxuskiller/examples/bosch-gbh-18v-22/report.html)
+(download it and open it in a browser) and its
+[`research.json`](skills/galaxuskiller/examples/bosch-gbh-18v-22/research.json).
 
 ## The skill in your own agent
 
@@ -126,7 +131,8 @@ ricardo.ch there and, in an interactive session, the skill can also:
 - tell you a sensible **maximum bid**, which you place yourself
 
 Each account action needs your yes in chat, one at a time, so app runs (which are headless)
-only read and suggest. Details are in
+only read and suggest. For those, stay logged out of Ricardo: reading needs no login, and in
+our test, agent browsing on a logged-in session triggered Ricardo's "unusual activity" SMS check. Details are in
 [`logged-in-browser.md`](skills/galaxuskiller/references/logged-in-browser.md). You log in
 yourself: the agent never types passwords.
 

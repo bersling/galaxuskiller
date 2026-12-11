@@ -1,0 +1,613 @@
+{
+  "query": "Bosch Professional GBH 18V-22 (bare tool) + battery & charger, SDS-plus bits, dust extraction",
+  "searched_at": "2026-12-11 07:24",
+  "agent": "claude-code (Claude Opus 5.5, Claude in Chrome)",
+  "settings": {
+    "germany": false,
+    "new": true,
+    "used": true
+  },
+  "items": [
+    {
+      "id": "tool",
+      "name": "Bosch GBH 18V-22 Professional, bare tool (0611924000)",
+      "why": "The hammer drill you linked. Galaxus lists it as 'Kein Ladegerät mitgeliefert', Ausstattung 'Hauptgerät': no battery, no charger, no bits."
+    },
+    {
+      "id": "battery",
+      "name": "Battery: Bosch Professional 18V, 4.0 Ah (GBA 18V 4.0Ah, 1600Z00038)",
+      "why": "The bare tool has none. It must be the blue Bosch Professional 18V system, not the green Bosch Home & Garden 18V batteries."
+    },
+    {
+      "id": "charger",
+      "name": "Charger: Bosch Professional GAL 18V-40 (1600A019RJ)",
+      "why": "The bare tool ships without a charger."
+    },
+    {
+      "id": "bits",
+      "name": "SDS-plus hammer drill bits: Bosch PRO SDS plus-5X set, 5.5/6/7/8/10 mm (2608837138)",
+      "why": "The GBH 18V-22 only takes SDS-plus shanks. These are the common dowel sizes."
+    },
+    {
+      "id": "dust",
+      "name": "Dust extraction: Bosch GDE 18V-12 (1600A028H6)",
+      "why": "Clip-on dust extractor built for this hammer. The Galaxus page says to use it only with the GBH 18V-22, for drilling into concrete."
+    },
+    {
+      "id": "scanner",
+      "name": "Wall scanner: Bosch Truvo",
+      "optional": true,
+      "why": "Find live wires and metal pipes before you drill into a wall. It's the cheapest way to avoid the expensive mistake."
+    },
+    {
+      "id": "chuck",
+      "name": "SDS-plus keyless chuck 1.5-13 mm (Bosch 2608572227)",
+      "optional": true,
+      "why": "Lets the hammer take ordinary round-shank wood and metal bits. Without it, it can only drill with SDS-plus bits."
+    },
+    {
+      "id": "ears",
+      "name": "Ear defenders: 3M Peltor Optime I (SNR 27 dB)",
+      "optional": true,
+      "why": "Galaxus lists the hammer at 94 dB. Drilling concrete indoors at that level calls for hearing protection."
+    }
+  ],
+  "offers": [
+    {
+      "item": "tool",
+      "title": "Bosch Professional GBH 18V-22 (0611924000), bare tool",
+      "shop": "Galaxus",
+      "url": "https://www.galaxus.ch/de/s4/product/bosch-professional-gbh-18v-22-bohrhammer-bohrmaschine-akkuschrauber-37920072",
+      "price": 128.0,
+      "currency": "CHF",
+      "shipping": 0,
+      "route": "ch",
+      "condition": "new",
+      "returns": "30 days; 24 months warranty (bring-in)",
+      "notes": "In stock (>10), delivery tomorrow, free shipping. 4.8 stars from 132 reviews.",
+      "seen_at": "2026-12-11 07:13"
+    },
+    {
+      "item": "tool",
+      "title": "Bosch GBH 18V-22 PROFESSIONAL SDS Plus (0611924000)",
+      "shop": "Foletti Computer",
+      "url": "https://superstore.foletti.com/building-and-construction/work-tools-and-hardware/power-tools/rotary-hammers/bosch-gbh-18v-22-professional-sds-plus-en-2/",
+      "price": 118.15,
+      "currency": "CHF",
+      "shipping": 0,
+      "route": "ch",
+      "condition": "new",
+      "returns": "No right of return (shown on the product page)",
+      "notes": "Ships from Foletti's external EU warehouse, delivery 16-29 Dec. The shop says prices include VAT and customs. Free shipping.",
+      "seen_at": "2026-12-11 07:21"
+    },
+    {
+      "item": "tool",
+      "title": "Bosch Professional GBH 18V-22 (0611924000), marketplace offer",
+      "shop": "GetGoods DE (marketplace seller)",
+      "url": "https://www.galaxus.ch/de/s4/product/bosch-professional-gbh-18v-22-bohrhammer-bohrmaschine-akkuschrauber-37920072",
+      "price": 122.39,
+      "currency": "CHF",
+      "shipping": 0,
+      "route": "prepaid",
+      "condition": "new",
+      "returns": "Seller's policy (marketplace)",
+      "notes": "Listed in the \"Alle Anbieter\" offers on the galaxus.ch product page, sold and shipped by a German seller, delivery in a few days. Not Galaxus' own offer.",
+      "seen_at": "2026-12-11 07:14"
+    },
+    {
+      "item": "tool",
+      "title": "Bosch Professional Bosch PRO GBH 18V-22 (0611924000)",
+      "shop": "Amazon.de",
+      "url": "https://www.toppreise.ch/preisvergleich/Akku-Bohrmaschinen/BOSCH-GBH-18V-22-Professional-0-611-924-000-p820975",
+      "price": 118.32,
+      "currency": "CHF",
+      "shipping": 0,
+      "route": "prepaid",
+      "condition": "new",
+      "returns": "Amazon.de policy (return shipping from CH may cost extra)",
+      "verified": false,
+      "notes": "Price from Toppreise only ('Händler mit Sitz in Deutschland, inkl. Schweizer MwSt. und Verzollung'). The browser extension can't open amazon.de.",
+      "seen_at": "2026-12-11 07:16"
+    },
+    {
+      "item": "tool",
+      "title": "Bosch Professional GBH 18V-22 (0611924000)",
+      "shop": "getgoods.com",
+      "url": "https://www.toppreise.ch/preisvergleich/Akku-Bohrmaschinen/BOSCH-GBH-18V-22-Professional-0-611-924-000-p820975",
+      "price": 112.45,
+      "currency": "CHF",
+      "shipping": 9.95,
+      "route": "prepaid",
+      "condition": "new",
+      "verified": false,
+      "notes": "Toppreise listing (German shop, price incl. Swiss VAT and customs). Not opened on the shop.",
+      "seen_at": "2026-12-11 07:16"
+    },
+    {
+      "item": "tool",
+      "title": "Bosch Professional Bohrhammer GBH 18 V-22 (0611924000)",
+      "shop": "Brack",
+      "url": "https://www.toppreise.ch/preisvergleich/Akku-Bohrmaschinen/BOSCH-GBH-18V-22-Professional-0-611-924-000-p820975",
+      "price": 160.0,
+      "currency": "CHF",
+      "shipping": 0,
+      "route": "ch",
+      "condition": "new",
+      "verified": false,
+      "notes": "Toppreise listing only.",
+      "seen_at": "2026-12-11 07:16"
+    },
+    {
+      "item": "tool",
+      "title": "Bosch Professional GBH 18V-22 + SDS-plus Zubehör (used, bought 05/2026)",
+      "shop": "tutti (private, Cham ZG)",
+      "url": "https://www.tutti.ch/de/vi/84664234",
+      "price": 177.0,
+      "currency": "CHF",
+      "shipping": 10,
+      "route": "ch",
+      "condition": "used (like new, receipt from 12.05.2026)",
+      "returns": "none (private sale)",
+      "notes": "Asking CHF 177, negotiable (VB). Includes a 12x460 mm bit, a 5 mm bit, a 3-piece chisel set and a defective 4.0 Ah battery (pickup only). Shipping CHF 10 without the battery; pickup between Obwalden and Zug. Costs more than a new tool.",
+      "seen_at": "2026-12-11 07:20"
+    },
+    {
+      "covers": [
+        "tool",
+        "battery",
+        "charger"
+      ],
+      "title": "GBH 18V-22 L-BOXX set incl. 2x GBA 4.0Ah + GAL 18V-40 (0611924002)",
+      "shop": "Foletti Computer",
+      "url": "https://www.toppreise.ch/preisvergleich/Akku-Bohrmaschinen/BOSCH-GBH-18V-22-Professional-L-BOXX-238-Set-incl-0-611-924-002-p821093",
+      "price": 241.25,
+      "currency": "CHF",
+      "shipping": 0,
+      "route": "ch",
+      "condition": "new",
+      "returns": "probably none (EU-warehouse items at Foletti have no right of return)",
+      "verified": false,
+      "notes": "Toppreise listing. Not found in Foletti's shop search. The kit costs about the same as the parts, so it saves nothing.",
+      "seen_at": "2026-12-11 07:18"
+    },
+    {
+      "covers": [
+        "tool",
+        "battery",
+        "charger"
+      ],
+      "title": "GBH 18V-22 incl. 2x 4.0Ah, GAL 18V-40, L-BOXX (0611924002)",
+      "shop": "Amazon.de",
+      "url": "https://www.toppreise.ch/preisvergleich/Akku-Bohrmaschinen/BOSCH-GBH-18V-22-Professional-L-BOXX-238-Set-incl-0-611-924-002-p821093",
+      "price": 255.16,
+      "currency": "CHF",
+      "shipping": 0,
+      "route": "prepaid",
+      "condition": "new",
+      "verified": false,
+      "notes": "Toppreise listing only (incl. Swiss VAT).",
+      "seen_at": "2026-12-11 07:18"
+    },
+    {
+      "covers": [
+        "tool",
+        "battery",
+        "charger"
+      ],
+      "title": "GBH 18V-22 kit 0611924002 (2x 4.0Ah, charger, L-BOXX)",
+      "shop": "Galaxus",
+      "url": "https://www.toppreise.ch/preisvergleich/Akku-Bohrmaschinen/BOSCH-GBH-18V-22-Professional-L-BOXX-238-Set-incl-0-611-924-002-p821093",
+      "price": 358.76,
+      "currency": "CHF",
+      "shipping": 0,
+      "route": "ch",
+      "condition": "new",
+      "verified": false,
+      "notes": "Toppreise listing (external stock). CHF 115 more than buying the bare tool and the starter set separately at Galaxus.",
+      "seen_at": "2026-12-11 07:18"
+    },
+    {
+      "covers": [
+        "tool",
+        "battery",
+        "charger",
+        "bits"
+      ],
+      "title": "Sparset: GBH 18V-22 + ProCORE18V 4.0Ah + GAL 18V-40 + L-BOXX + 9 SDS-plus bits + 2 chisels (new)",
+      "shop": "tutti (dealer elektrofachverkauf.ch, Gelfingen LU)",
+      "url": "https://www.tutti.ch/de/vi/luzern/garten-handwerk/werkzeuge-maschinen/bosch-professional-akku-bohrhammer-gbh-18v-22-sds-zubehoer/77005259",
+      "price": 339.0,
+      "currency": "CHF",
+      "shipping": 0,
+      "route": "ch",
+      "condition": "new",
+      "returns": "2 years warranty (per listing); returns not stated",
+      "notes": "Dealer listing on tutti. Shipping offered but the cost isn't stated. Costs about CHF 100 more than the same parts from Galaxus.",
+      "seen_at": "2026-12-11 07:20"
+    },
+    {
+      "covers": [
+        "tool",
+        "battery",
+        "charger"
+      ],
+      "title": "Akku-Set GSR 18V-45 + GBH 18V-22 Professional, 2x 4.0 Ah + charger",
+      "shop": "Toppreise (best of 18 shops)",
+      "url": "https://www.toppreise.ch/preisvergleich/Werkzeugakkus/BOSCH-Akku-Set-GSR-18V-45-GBH-18V-22-Professional-p1586547",
+      "price": 330.0,
+      "currency": "CHF",
+      "shipping": 0,
+      "route": "ch",
+      "condition": "new",
+      "verified": false,
+      "notes": "Toppreise headline price, shop not opened. Adds a GSR 18V-45 drill/driver. Only worth it if you also want a drill/driver.",
+      "seen_at": "2026-12-11 07:15"
+    },
+    {
+      "item": "battery",
+      "title": "Bosch Professional GBA 18V 4.0 Ah",
+      "shop": "Galaxus",
+      "url": "https://www.galaxus.ch/de/s4/product/bosch-professional-gba-18v-18-v-werkzeugakku-ladegeraet-5833914",
+      "price": 58.95,
+      "currency": "CHF",
+      "shipping": 0,
+      "route": "ch",
+      "condition": "new",
+      "returns": "30 days; 24 months warranty",
+      "notes": "In stock (>10), free shipping.",
+      "seen_at": "2026-12-11 07:23"
+    },
+    {
+      "item": "battery",
+      "title": "Bosch 1600Z00038 GBA 18V 4.0Ah",
+      "shop": "Foletti Computer",
+      "url": "https://superstore.foletti.com/building-and-construction/work-tools-and-hardware/cordless-tools/cordless-tool-batteries-and-chargers/bosch-1600z00038-cordless-tool-battery-charger/",
+      "price": 50.35,
+      "currency": "CHF",
+      "shipping": 0,
+      "route": "ch",
+      "condition": "new",
+      "returns": "No right of return (shown on the product page)",
+      "notes": "External EU warehouse, delivery 16-29 Dec, free shipping.",
+      "seen_at": "2026-12-11 07:21"
+    },
+    {
+      "item": "battery",
+      "title": "Bosch Professional Akku 18 V 4.0 Ah",
+      "shop": "Brack",
+      "url": "https://www.toppreise.ch/preisvergleich/Werkzeugakkus/BOSCH-GBA-18-V-4-0-Ah-M-C-Professional-1-600-Z00-038-p462226",
+      "price": 56.65,
+      "currency": "CHF",
+      "shipping": 0,
+      "route": "ch",
+      "condition": "new",
+      "verified": false,
+      "notes": "Toppreise listing only.",
+      "seen_at": "2026-12-11 07:20"
+    },
+    {
+      "item": "charger",
+      "title": "Bosch Professional GAL 18V-40",
+      "shop": "Galaxus",
+      "url": "https://www.galaxus.ch/de/s4/product/bosch-professional-gal-18v-40-werkzeugakku-ladegeraet-11866812",
+      "price": 39.9,
+      "currency": "CHF",
+      "shipping": 0,
+      "route": "ch",
+      "condition": "new",
+      "returns": "30 days; 24 months warranty",
+      "notes": "In stock, delivery tomorrow, free shipping.",
+      "seen_at": "2026-12-11 07:23"
+    },
+    {
+      "item": "charger",
+      "title": "Bosch Professional 1600A019RJ GAL 18V-40",
+      "shop": "getgoods.com",
+      "url": "https://www.getgoods.com/ch-de/products/809999/Bosch-Professional-1600A019RJ-GAL-18V-40-Professional-Werkzeug-Akku-Ladegeraet-18-V.html",
+      "price": 29.4,
+      "currency": "CHF",
+      "shipping": 9.95,
+      "route": "prepaid",
+      "condition": "new",
+      "returns": "Free return until 31.01.2027 (shown on the page)",
+      "notes": "German shop with a Swiss storefront, price incl. VAT. Delivery 3-4 days. The CHF 9.95 shipping is from Toppreise and matches its CHF 39.35 total.",
+      "seen_at": "2026-12-11 07:21"
+    },
+    {
+      "covers": [
+        "battery",
+        "charger"
+      ],
+      "title": "Bosch Professional Starter-Set 2x GBA 4.0Ah + GAL 18V-40 (1600A019S0)",
+      "shop": "Galaxus",
+      "url": "https://www.galaxus.ch/de/s4/product/bosch-professional-starter-set-2-x-gba-40ah-gal-18v-40-18-v-werkzeugakku-ladegeraet-11551275",
+      "price": 115.0,
+      "currency": "CHF",
+      "shipping": 0,
+      "route": "ch",
+      "condition": "new",
+      "returns": "30 days; 24 months warranty",
+      "notes": "Two batteries. In stock (>10), delivery tomorrow. 4.8 stars from 1291 reviews. Galaxus' own price is the lowest of its 17 offers.",
+      "seen_at": "2026-12-11 07:23"
+    },
+    {
+      "covers": [
+        "battery",
+        "charger"
+      ],
+      "title": "Bosch Professional 18V Starter-Set 2x GBA 4.0Ah + GAL 18V-40",
+      "shop": "Amazon.de",
+      "url": "https://www.toppreise.ch/preisvergleich/Akku-Starter-Sets/BOSCH-2-x-GBA-18V-4-0Ah-GAL-18V-40-Professional-1600A019S0-p644407",
+      "price": 105.63,
+      "currency": "CHF",
+      "shipping": 0,
+      "route": "prepaid",
+      "condition": "new",
+      "verified": false,
+      "notes": "Toppreise listing only (incl. Swiss VAT and customs). The browser extension can't open amazon.de.",
+      "seen_at": "2026-12-11 07:19"
+    },
+    {
+      "covers": [
+        "battery",
+        "charger"
+      ],
+      "title": "Bosch Professional 1600A019S0 2x GBA 18V 4.0Ah + GAL 18V-40",
+      "shop": "getgoods.com",
+      "url": "https://www.getgoods.com/ch-de/search/search.html?keywords=1600A019S0",
+      "price": 150.0,
+      "currency": "CHF",
+      "shipping": 9.95,
+      "route": "prepaid",
+      "condition": "new",
+      "notes": "Shown in getgoods CH search results, delivery 3-4 days.",
+      "seen_at": "2026-12-11 07:21"
+    },
+    {
+      "covers": [
+        "battery",
+        "charger"
+      ],
+      "title": "Bosch Professional Akku und Ladegerät Starterset 2x GBA 18 V 4 Ah + GAL 18V-40",
+      "shop": "Brack",
+      "url": "https://www.toppreise.ch/preisvergleich/Akku-Starter-Sets/BOSCH-2-x-GBA-18V-4-0Ah-GAL-18V-40-Professional-1600A019S0-p644407",
+      "price": 149.15,
+      "currency": "CHF",
+      "shipping": 0,
+      "route": "ch",
+      "condition": "new",
+      "verified": false,
+      "notes": "Toppreise listing only.",
+      "seen_at": "2026-12-11 07:19"
+    },
+    {
+      "item": "bits",
+      "title": "Bosch PRO SDS plus-5X Hammerbohrer-Set 5.5/6/7/8/10 mm, 5 pcs",
+      "shop": "Galaxus",
+      "url": "https://www.galaxus.ch/de/s4/product/bosch-professional-zubehoer-pro-sds-plus-5x-hammerbohrer-set-5567810-mm-5-tlg-bohrereinsatz-49259790",
+      "price": 15.9,
+      "currency": "CHF",
+      "shipping": 0,
+      "route": "ch",
+      "condition": "new",
+      "returns": "30 days",
+      "notes": "In stock (>10). The page says free shipping. If ordered alone, Toppreise shows CHF 20.80 incl. delivery, so there may be a small-order fee.",
+      "seen_at": "2026-12-11 07:23"
+    },
+    {
+      "item": "bits",
+      "title": "Bosch PRO SDS plus-5X set, 5 pcs (2608837138)",
+      "shop": "tuulzone.ch",
+      "url": "https://www.toppreise.ch/preisvergleich/Bohrer/BOSCH-Hammerbohrer-Satz-PRO-SDS-plus-5X-O-5-5-6-7-8-10-p1808225",
+      "price": 23.8,
+      "currency": "CHF",
+      "shipping": 0,
+      "route": "ch",
+      "condition": "new",
+      "verified": false,
+      "notes": "Toppreise listing only (price incl. shipping).",
+      "seen_at": "2026-12-11 07:22"
+    },
+    {
+      "item": "dust",
+      "title": "Bosch Professional GDE 18V-12 (1600A028H6)",
+      "shop": "Galaxus",
+      "url": "https://www.galaxus.ch/de/s4/product/bosch-professional-zubehoer-gde-18v-12-bohrhammer-bohrmaschine-akkuschrauber-37920387",
+      "price": 56.9,
+      "currency": "CHF",
+      "shipping": 0,
+      "route": "ch",
+      "condition": "new",
+      "returns": "30 days; 24 months warranty",
+      "notes": "5 in stock, delivery tomorrow. 4.6 stars from 16 reviews. Galaxus is the cheapest of 6 shops on Toppreise.",
+      "seen_at": "2026-12-11 07:23"
+    },
+    {
+      "item": "dust",
+      "title": "Bosch Professional Akku-Staubabsaugung GDE 18V-12",
+      "shop": "alternate.ch",
+      "url": "https://www.toppreise.ch/preisvergleich/Sonstiges-Zubehoer/BOSCH-Absaughammer-GDE-18V-12-SDS-plus-p1851190",
+      "price": 71.9,
+      "currency": "CHF",
+      "shipping": 0,
+      "route": "prepaid",
+      "condition": "new",
+      "verified": false,
+      "notes": "Toppreise listing only (German shop, incl. Swiss VAT).",
+      "seen_at": "2026-12-11 07:23"
+    },
+    {
+      "item": "scanner",
+      "title": "Bosch Home & Garden Truvo",
+      "shop": "Galaxus",
+      "url": "https://www.galaxus.ch/de/s4/product/bosch-home-garden-truvo-materialdetektor-detektor-40296851",
+      "price": 38.5,
+      "currency": "CHF",
+      "shipping": 0,
+      "route": "ch",
+      "condition": "new",
+      "returns": "30 days",
+      "notes": "In stock, delivery tomorrow.",
+      "seen_at": "2026-12-11 07:23"
+    },
+    {
+      "item": "scanner",
+      "title": "Bosch Home & Garden Truvo, checked return",
+      "shop": "Galaxus",
+      "url": "https://www.galaxus.ch/de/s4/product/bosch-home-garden-truvo-materialdetektor-detektor-40296851",
+      "price": 35.42,
+      "currency": "CHF",
+      "shipping": 0,
+      "route": "ch",
+      "condition": "returned item, checked by Galaxus ('Geprüfte Rückgabe')",
+      "notes": "Offered on the same product page.",
+      "seen_at": "2026-12-11 07:23"
+    },
+    {
+      "item": "scanner",
+      "title": "Bosch Ortungsgerät Truvo",
+      "shop": "Amazon.de",
+      "url": "https://www.toppreise.ch/preisvergleich/Ortungsgeraete-Detektoren/BOSCH-Ortungsgeraet-Truvo-p1748963",
+      "price": 41.93,
+      "currency": "CHF",
+      "shipping": 0,
+      "route": "prepaid",
+      "condition": "new",
+      "verified": false,
+      "notes": "Toppreise listing only.",
+      "seen_at": "2026-12-11 07:23"
+    },
+    {
+      "item": "chuck",
+      "title": "Bosch Professional Schnellspannbohrfutter SDS plus 1.5-13 mm (2608572227)",
+      "shop": "Galaxus",
+      "url": "https://www.galaxus.ch/de/s4/product/bosch-professional-zubehoer-schnellspannbohrfutter-sds-plus-zubehoer-bohrer-5832877",
+      "price": 33.9,
+      "currency": "CHF",
+      "shipping": 0,
+      "route": "ch",
+      "condition": "new",
+      "returns": "30 days",
+      "notes": "In stock, delivery tomorrow. 4.7 stars from 75 reviews.",
+      "seen_at": "2026-12-11 07:23"
+    },
+    {
+      "item": "chuck",
+      "title": "Bosch Professional Schnellspannbohrfutter SDS Plus",
+      "shop": "Foletti Computer",
+      "url": "https://www.toppreise.ch/preisvergleich/Sonstiges-Zubehoer/BOSCH-Schnellspannbohrfutter-SDS-plus-1-5-13-mm-p1849430",
+      "price": 38.5,
+      "currency": "CHF",
+      "shipping": 0,
+      "route": "ch",
+      "condition": "new",
+      "verified": false,
+      "notes": "Toppreise listing only (external stock).",
+      "seen_at": "2026-12-11 07:21"
+    },
+    {
+      "item": "ears",
+      "title": "3M Peltor Optime (I), SNR 27 dB",
+      "shop": "Galaxus",
+      "url": "https://www.galaxus.ch/de/s4/product/3m-peltor-optime-1x-gehoerschutz-5635352",
+      "price": 14.2,
+      "currency": "CHF",
+      "shipping": 0,
+      "route": "ch",
+      "condition": "new",
+      "returns": "30 days",
+      "notes": "In stock, delivery tomorrow. 4.5 stars from 147 reviews.",
+      "seen_at": "2026-12-11 07:23"
+    },
+    {
+      "item": "ears",
+      "title": "3M Peltor Optime H510A (H510AC1)",
+      "shop": "Brack",
+      "url": "https://www.toppreise.ch/preisvergleich/Gehoerschutz/3M-Peltor-Optime-H510A-H510AC1-p724821",
+      "price": 21.55,
+      "currency": "CHF",
+      "shipping": 0,
+      "route": "ch",
+      "condition": "new",
+      "verified": false,
+      "notes": "Toppreise listing only.",
+      "seen_at": "2026-12-11 07:23"
+    }
+  ],
+  "verdict": {
+    "headline": "Buy all five parts at Galaxus for CHF 299.65. The cheapest split order saves only CHF 19, and part of it can't be returned.",
+    "text": "Prices for the bare GBH 18V-22 sit between CHF 118 and 128 almost everywhere, and Galaxus is within CHF 10 of the cheapest shop on every part. The cheapest mix in this report (Foletti for the tool and battery, getgoods for the charger, Galaxus for the bits and the GDE 18V-12) comes to CHF 280.65. That means three orders, delivery 16-29 Dec, and Foletti's EU-warehouse items have no right of return. Galaxus has everything in stock, most of it delivered tomorrow, with 30-day returns. Spend the extra CHF 19 on that. Ready-made kits don't help: the 0611924002 kit (2x 4.0 Ah, charger, L-BOXX) costs about as much as the parts, and much more at Galaxus.\n\nThe one change worth making: replace the single battery and charger (CHF 98.85) with the Galaxus Starter-Set, 2x GBA 4.0 Ah + GAL 18V-40, for CHF 115. That's a second battery for CHF 16.15, and you won't have to stop drilling while one charges. Total: CHF 315.80. Used didn't pay off. The only private GBH 18V-22 on tutti asks CHF 177, more than a new one, and the copy-paste 'Gratis Versand' ads at CHF 299 look like scams. Ricardo couldn't be checked (see caveats). If you look there yourself, a used bare GBH 18V-22 is only worth about CHF 80-90 including shipping, because a new one with warranty costs CHF 118-128.",
+    "picks": [
+      "Recommended, one order at Galaxus: tool 128 + GBA 4.0 Ah 58.95 + GAL 18V-40 39.90 + SDS plus-5X bits 15.90 + GDE 18V-12 56.90 = CHF 299.65",
+      "Best value, also all Galaxus: the same order with the Starter-Set (2x 4.0 Ah + GAL 18V-40, CHF 115) instead of the single battery and charger = CHF 315.80",
+      "Cheapest overall: CHF 280.65 across Foletti (tool 118.15, battery 50.35, no right of return, 16-29 Dec), getgoods (charger 29.40 + 9.95 shipping) and Galaxus (bits, GDE 18V-12)",
+      "Not verified, possibly cheaper: Amazon.de via Toppreise lists the tool at CHF 118.32 and the Starter-Set at CHF 105.63, incl. Swiss VAT. That's about CHF 19 less than Galaxus for those two if you check it yourself.",
+      "Extras, all from Galaxus: Truvo wall scanner 38.50 (35.42 as a checked return) + SDS-plus keyless chuck 33.90 + Peltor Optime I 14.20"
+    ]
+  },
+  "caveats": [
+    "Ricardo was not searched: the site asked for an account verification before showing results, and the agent doesn't do account actions.",
+    "Amazon.de can't be opened by the browser extension, so Amazon prices are from Toppreise only and marked unverified. Amazon returns from Switzerland may cost return shipping.",
+    "Foletti's tool and battery pages say 'No right of return' and ship from an EU warehouse (16-29 Dec). The Foletti 2-battery kit (CHF 241.25 on Toppreise) didn't show up in Foletti's own search.",
+    "The getgoods shipping fee (CHF 9.95) is taken from Toppreise. It matches the CHF 29.40 shop price and Toppreise's CHF 39.35 total.",
+    "If you order the SDS bits on their own, Galaxus may add a small-order fee: Toppreise shows CHF 20.80 incl. delivery against the CHF 15.90 on the product page. In a combined order, delivery is free.",
+    "Batteries must be the blue Bosch Professional 18V system. The green Bosch Home & Garden 18V packs don't fit. The Truvo scanner is a green Home & Garden product, but it doesn't use the 18V system, so this doesn't affect it.",
+    "The GDE 18V-12 is a clip-on extractor for this hammer only (per the Galaxus/Bosch description), not a general-purpose vacuum. For workshop clean-up you'd still need a vacuum.",
+    "Assumptions: one 4.0 Ah battery is enough (the Starter-Set adds a second for CHF 16), pickup region Zürich (the tutti Cham listing is about 30 km away), payment in CHF so no FX fees.",
+    "On tutti and anibis, identical 'Gratis Versand' listings for this tool appear in Zürich 8050, Ebikon, Lugano, Locarno and Renens: CHF 299 for the bare tool, ordering via a link, and a description naming a different model (GBH 18V-24 C). That matches the scam checklist, so they were left out.",
+    "I didn't read Toppreise's price history, so I can't tell whether today's prices are low for this tool. Prices as seen on 11 Dec 2026."
+  ],
+  "sources_checked": [
+    {
+      "source": "Galaxus",
+      "status": "searched",
+      "note": "product page, 13 marketplace offers, and every finalist part verified on its own page"
+    },
+    {
+      "source": "Toppreise",
+      "status": "searched",
+      "note": "27 offers for the bare tool from CHF 118.05; kits, starter set, battery, charger, bits, GDE 18V-12, extras"
+    },
+    {
+      "source": "Foletti Computer",
+      "status": "searched",
+      "note": "tool CHF 118.15 and battery CHF 50.35 verified: EU warehouse, no right of return"
+    },
+    {
+      "source": "getgoods.com (CH)",
+      "status": "searched",
+      "note": "charger CHF 29.40 and starter set CHF 150 verified"
+    },
+    {
+      "source": "Amazon.de",
+      "status": "skipped",
+      "note": "browser extension can't open amazon.de; Toppreise prices only"
+    },
+    {
+      "source": "Brack, Conrad, alternate.ch, tuulzone",
+      "status": "via Toppreise",
+      "note": "never cheapest, not opened"
+    },
+    {
+      "source": "Ricardo",
+      "status": "blocked",
+      "note": "account verification prompt; not touched; one web search for snippets"
+    },
+    {
+      "source": "tutti",
+      "status": "searched",
+      "note": "21 hits for GBH 18V-22: one private used (Cham, CHF 177), one dealer set (CHF 339), the rest reseller/scam-pattern ads; battery search only reseller kits"
+    },
+    {
+      "source": "anibis",
+      "status": "searched",
+      "note": "8 hits, same reseller ads and one Ricardo cross-listing"
+    },
+    {
+      "source": "idealo / Geizhals / eBay.de",
+      "status": "skipped",
+      "note": "Germany off"
+    }
+  ]
+}

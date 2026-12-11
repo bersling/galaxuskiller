@@ -72,7 +72,7 @@
       "ships_to_ch": true,
       "url": "https://www.amazon.de/s?k={q}",
       "verified": null,
-      "tip": "With a Swiss delivery address Amazon removes German VAT and charges Swiss VAT as an 'import fees deposit' at checkout: use route 'prepaid' with the checkout total. Not every item ships to CH."
+      "tip": "With a Swiss delivery address Amazon removes German VAT and charges Swiss VAT as an 'import fees deposit' at checkout: use route 'prepaid' with the checkout total. Not every item ships to CH. Some browser extensions refuse to open amazon.de: then use the Toppreise listing and mark the offer unverified."
     },
     {
       "id": "ricardo",
