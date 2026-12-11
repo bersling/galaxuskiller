@@ -220,7 +220,13 @@ def finish(rid: str, code) -> None:
             status = "done" if os.path.exists(report) else "failed"
         if status == "failed" and not note:
             note = err_tail(rid)
-        update_state(rid, status=status, ended=now(), exit=code, note=note or None)
+        title = s.get("title")
+        try:
+            with open(research, encoding="utf-8") as f:
+                title = (json.load(f).get("query") or title)[:120]
+        except (OSError, ValueError, AttributeError):
+            pass
+        update_state(rid, status=status, ended=now(), exit=code, note=note or None, title=title)
 
 
 def err_tail(rid: str) -> str:
